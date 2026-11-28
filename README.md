@@ -526,12 +526,12 @@ Onde conferir cada etapa do projeto funcionando:
 | Pipeline CI/CD | [Actions → CI](https://github.com/CamiBregalda/conecta-plus/actions/workflows/ci.yml) | Execuções com todos os jobs: testes, qualidade, segurança, gate, build, deploy e Docker |
 | Falha bloqueada pelo gate | [Actions → CI](https://github.com/CamiBregalda/conecta-plus/actions/workflows/ci.yml) | Execuções reprovadas (✗), nas quais build e deploy não foram executados |
 | Qualidade de código | [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=CamiBregalda_conecta-plus) | Análise, cobertura e Quality Gate |
-| Segurança (SAST, SCA, secrets) | Job SAST, SCA e Secrets de uma execução do CI | Logs do Semgrep, `npm audit` e Gitleaks; artefato `semgrep-report` |
+| Segurança (SAST, SCA, secrets) | Job **SAST**, **SCA** e **Secrets** de uma execução do CI | Logs do Semgrep, `npm audit` e Gitleaks; artefato `semgrep-report` |
 | Cadeia de suprimentos | [Pull requests do Dependabot](https://github.com/CamiBregalda/conecta-plus/pulls?q=is%3Apr+author%3Aapp%2Fdependabot) | Atualizações propostas automaticamente |
 | Artefato de build | Resumo de uma execução do CI, seção *Artifacts* | Artefato `github-pages` (conteúdo de `dist/`) |
 | Monitoramento | [Actions → Monitoramento](https://github.com/CamiBregalda/conecta-plus/actions/workflows/monitoramento.yml) | Histórico das verificações periódicas |
 | Alerta de indisponibilidade | [Issues com o rótulo `indisponibilidade`](https://github.com/CamiBregalda/conecta-plus/issues?q=label%3Aindisponibilidade) | Issue aberta na falha e fechada na recuperação |
-| Docker | Pacotes do repositório no GitHub (GHCR) e o job **6. Docker (imagem)** | Imagem publicada e teste do container |
+| Docker | Pacotes do repositório no GitHub (GHCR) e o job **Docker (imagem)** | Imagem publicada e teste do container |
 | Histórico de alterações | [Commits](https://github.com/CamiBregalda/conecta-plus/commits/main) | Evolução do projeto |
 
 ## 16. Estrutura do projeto
