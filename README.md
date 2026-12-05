@@ -208,36 +208,36 @@ PUSH / PULL REQUEST
         │     (lint + unitários + cobertura)          │
         │                                             │
         ├──► 3 SAST     (Semgrep)    ─────────────────┤   (jobs independentes,
-        ├──► 3 SCA      (npm audit)  ─────────────────┼──  executam em paralelo)
-        └──► 3 SECRETS  (Gitleaks)   ─────────────────┘
+        ├──► 4 SCA      (npm audit)  ─────────────────┼──  executam em paralelo)
+        └──► 5 SECRETS  (Gitleaks)   ─────────────────┘
                                                       │
                                                       ▼
-                                      GATE (reúne os resultados e bloqueia se algo falhou)
+                           6 GATE (reúne os resultados e bloqueia se algo falhou)
                                                       │
                                                       ├── falha ──► ✗  (nada é construído nem publicado)
                                                       ▼ sucesso
-                                                           ├──► 4 BUILD    npm run build → artefato dist/
+                                                           ├──► 7 BUILD    npm run build → artefato dist/
                                                            │         │
                                                            │         ▼
-                                                           │    5 DEPLOY   GitHub Pages (somente em push na main)
+                                                           │    8 DEPLOY   GitHub Pages (somente em push na main)
                                                            │         │
                                                            │         ▼
                                                            │    APLICAÇÃO PUBLICADA ✓
                                                            │
-                                                           └──► 6 DOCKER  imagem → teste → GHCR
+                                                           └──► 9 DOCKER  imagem → teste → GHCR
 ```
  
 | Job | Nome no GitHub Actions | O que faz |
 | --- | --- | --- |
 | `testes` | 1. Testes (lint, unitários, cobertura) | `npm ci`, `npm run lint`, `npm test` e `npm run coverage`. Guarda o relatório de cobertura como artefato. |
 | `qualidade` | 2. Qualidade (SonarQube) | Depende de `testes`. Baixa a cobertura e executa o SonarQube com `-Dsonar.qualitygate.wait=true`. |
-| `sast` | SAST (Semgrep) | Análise estática do código-fonte. |
-| `sca` | SCA (npm audit) | Análise de dependências e vulnerabilidades conhecidas. |
-| `secrets` | Secrets (Gitleaks) | Procura credenciais no código e no histórico do Git. |
-| `gate` | Gate (bloquear falhas) | Espera `testes`, `qualidade`, `sast`, `sca` e `secrets`; reprova se qualquer um não terminou em `success`. |
-| `build` | 4. Build e artefato | Depende de `gate`. Gera e publica o artefato `dist/`. |
-| `deploy` | 5. Deploy (GitHub Pages) | Depende de `build`. Publica o artefato (apenas em push na `main`). |
-| `docker` | 6. Docker (imagem) | Depende de `gate`. Constrói, testa e publica a imagem. |
+| `sast` | 3. SAST (Semgrep) | Análise estática do código-fonte. |
+| `sca` | 4. SCA (npm audit) | Análise de dependências e vulnerabilidades conhecidas. |
+| `secrets` | 5. Secrets (Gitleaks) | Procura credenciais no código e no histórico do Git. |
+| `gate` | 6. Gate (bloquear falhas) | Espera `testes`, `qualidade`, `sast`, `sca` e `secrets`; reprova se qualquer um não terminou em `success`. |
+| `build` | 7. Build e artefato | Depende de `gate`. Gera e publica o artefato `dist/`. |
+| `deploy` | 8. Deploy (GitHub Pages) | Depende de `build`. Publica o artefato (apenas em push na `main`). |
+| `docker` | 9. Docker (imagem) | Depende de `gate`. Constrói, testa e publica a imagem. |
  
 Testes e qualidade rodam em sequência; as verificações de segurança são jobs independentes e rodam ao mesmo tempo, para o pipeline terminar mais rápido. O `gate` junta todos os resultados e só então o `build` começa. Se qualquer etapa falhar, o pipeline é marcado como reprovado (✗) e as etapas seguintes não são executadas.
  
