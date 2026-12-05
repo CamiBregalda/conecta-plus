@@ -212,7 +212,7 @@ PUSH / PULL REQUEST
         └──► 3 SECRETS  (Gitleaks)   ─────────────────┘
                                                       │
                                                       ▼
-                                      GATE  reúne os resultados e bloqueia se algo falhou
+                                      GATE (reúne os resultados e bloqueia se algo falhou)
                                                       │
                                                       ├── falha ──► ✗  (nada é construído nem publicado)
                                                       ▼ sucesso
