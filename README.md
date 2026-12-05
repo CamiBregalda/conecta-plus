@@ -189,8 +189,8 @@ branch curta ──► pull request ──► pipeline (sem deploy) ──► ga
  
 **Versionamento**
  
-- **Versão do projeto:** [SemVer](https://semver.org/lang/pt-BR/) (`MAJOR.MINOR.PATCH`), registrada no campo `version` do `package.json` (atualmente `0.2.0`). Versões marcadas são identificadas por tags Git no formato `vX.Y.Z`.
-- **Versão da imagem Docker:** cada publicação gera as tags `latest` e `sha-<commit>`, que permite saber exatamente de qual commit a imagem veio.
+- **Versão do projeto:** [SemVer](https://semver.org/lang/pt-BR/) (`MAJOR.MINOR.PATCH`), registrada no campo `version` do `package.json` (atualmente `1.0.0`). Versões marcadas são identificadas por tags Git no formato `vX.Y.Z`.
+- **Versão da imagem Docker:** cada publicação gera as tags `latest` e `sha-<hash-completo-do-commit>`, permitindo identificar exatamente o commit de origem.
 - **Dependências:** o `package-lock.json` fixa as versões, e o Dependabot propõe atualizações por pull request.
 
 ## 7. Pipeline CI/CD
@@ -504,7 +504,7 @@ O job `docker` do `ci.yml` roda depois do gate (ou seja, só se testes, qualidad
 1. **Construir a imagem** com o Docker Buildx, usando cache do GitHub Actions para acelerar.
 2. **Executar o container** e esperar o endpoint `/healthz` responder.
 3. **Testar a aplicação dentro do container** com o mesmo `scripts/healthcheck.mjs` usado no monitoramento (página, conteúdo, dados e arquivos).
-4. **Publicar no GHCR**, somente em push na `main`: a imagem recebe as tags `latest` e `sha-<commit>` (para saber exatamente de qual commit veio) e rótulos OCI com os metadados do repositório.
+4. **Publicar no GHCR**, somente em push na `main`: a imagem recebe as tags `latest` e `sha-<hash-completo-do-commit>` (para saber exatamente de qual commit veio) e rótulos OCI com os metadados do repositório.
 
 Em pull requests, o pipeline constrói e testa a imagem, mas **não publica**.
 
